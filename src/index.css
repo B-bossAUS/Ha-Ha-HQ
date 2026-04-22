@@ -35,26 +35,118 @@ body {
   transition: background 0.6s ease;
 }
 
-/* ─── API Warning Banner ─────────────────────────────────────── */
-.api-warning {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  background: #e74c3c;
-  color: white;
-  text-align: center;
-  padding: 12px 20px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  z-index: 100;
+/* ─── Setup Screen ───────────────────────────────────────────── */
+.setup-bg {
+  background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 40%, #fd79a8 100%) !important;
 }
 
-.api-warning code {
-  background: rgba(255, 255, 255, 0.25);
-  padding: 2px 6px;
-  border-radius: 4px;
+.setup-card {
+  background: white;
+  border-radius: 28px;
+  padding: 40px 36px 36px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.2);
+  animation: card-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-align: center;
+}
+
+.setup-emoji {
+  font-size: 3.5rem;
+  display: block;
+  margin-bottom: 12px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.setup-title {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #2d3436;
+  margin-bottom: 10px;
+}
+
+.setup-desc {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #636e72;
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+.setup-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+  margin-bottom: 28px;
+}
+
+.setup-step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: #f8f9fa;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.step-num {
+  background: #6c5ce7;
+  color: white;
+  font-size: 1rem;
+  font-weight: 900;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #2d3436;
+}
+
+.step-text strong {
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+.step-text span {
+  font-weight: 700;
+  color: #636e72;
+}
+
+.step-text a {
+  color: #6c5ce7;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.step-text a:hover {
+  text-decoration: underline;
+}
+
+.step-text code,
+.step-text kbd {
+  background: #e0e0e0;
+  padding: 1px 6px;
+  border-radius: 5px;
   font-family: monospace;
+  font-size: 0.88em;
+  color: #2d3436;
+}
+
+.setup-footer {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #a29bfe;
 }
 
 /* ─── Menu Screen ───────────────────────────────────────────── */

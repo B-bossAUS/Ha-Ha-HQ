@@ -32,8 +32,11 @@ const CATEGORIES = [
 type Category = typeof CATEGORIES[number]
 type JokePhase = 'fetching' | 'setup' | 'punchline' | 'error'
 
+const apiKey = import.meta.env.VITE_ANTHROPIC_API_KEY ?? ''
+const keyMissing = !apiKey || apiKey === 'paste_your_key_here'
+
 const client = new Anthropic({
-  apiKey: import.meta.env.VITE_ANTHROPIC_API_KEY ?? '',
+  apiKey,
   dangerouslyAllowBrowser: true,
 })
 
@@ -150,15 +153,12 @@ Rules:
       ? `linear-gradient(135deg, ${category.bg} 0%, #ffffff 55%, ${category.bg} 100%)`
       : 'linear-gradient(135deg, #6c5ce7 0%, #a29bfe 40%, #fd79a8 100%)'
 
+  if (keyMissing) {
+    return <SetupScreen />
+  }
+
   return (
     <div className="app" style={{ background: bg }}>
-      {!import.meta.env.VITE_ANTHROPIC_API_KEY && (
-        <div className="api-warning">
-          ⚠️ No API key found. Create a <code>.env</code> file with{' '}
-          <code>VITE_ANTHROPIC_API_KEY=your_key</code>
-        </div>
-      )}
-
       {screen === 'menu' ? (
         <MenuScreen onCategoryClick={handleCategoryClick} />
       ) : (
@@ -173,6 +173,50 @@ Rules:
           onBack={handleBackToMenu}
         />
       )}
+    </div>
+  )
+}
+
+function SetupScreen() {
+  return (
+    <div className="app setup-bg">
+      <div className="setup-card">
+        <div className="setup-emoji">🔑</div>
+        <h1 className="setup-title">One quick step!</h1>
+        <p className="setup-desc">
+          Ha-Ha HQ uses AI to generate jokes, which needs a free API key from Anthropic.
+        </p>
+
+        <div className="setup-steps">
+          <div className="setup-step">
+            <span className="step-num">1</span>
+            <div className="step-text">
+              <strong>Get your free key</strong>
+              <span>
+                Go to{' '}
+                <a href="https://console.anthropic.com" target="_blank" rel="noreferrer">
+                  console.anthropic.com
+                </a>
+                , sign up, then click <em>API Keys → Create Key</em>. Copy the key (starts with <code>sk-ant-…</code>).
+              </span>
+            </div>
+          </div>
+
+          <div className="setup-step">
+            <span className="step-num">2</span>
+            <div className="step-text">
+              <strong>Add it to the app</strong>
+              <span>
+                Open <code>ha-ha-hq\.env</code> in Notepad, replace{' '}
+                <code>paste_your_key_here</code> with your key, save the file, then
+                restart the app (<kbd>Ctrl+C</kbd> → <kbd>npm run dev</kbd>).
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <p className="setup-footer">That's it — jokes incoming! 🎉</p>
+      </div>
     </div>
   )
 }
