@@ -1,0 +1,556 @@
+/* ─── Reset & Base ─────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --font: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --radius-lg: 24px;
+  --radius-btn: 18px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── App Shell ─────────────────────────────────────────────── */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: background 0.6s ease;
+}
+
+/* ─── API Warning Banner ─────────────────────────────────────── */
+.api-warning {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #e74c3c;
+  color: white;
+  text-align: center;
+  padding: 12px 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  z-index: 100;
+}
+
+.api-warning code {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+/* ─── Menu Screen ───────────────────────────────────────────── */
+.menu-screen {
+  max-width: 640px;
+  width: 100%;
+  text-align: center;
+  animation: fade-up 0.5s ease both;
+}
+
+.title-area {
+  margin-bottom: 36px;
+}
+
+.title-mascot {
+  font-size: 4.5rem;
+  display: block;
+  animation: float 3s ease-in-out infinite;
+  line-height: 1.2;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+}
+
+.title {
+  font-size: clamp(3rem, 10vw, 5rem);
+  font-weight: 900;
+  color: #fff;
+  text-shadow:
+    0 4px 0 rgba(0, 0, 0, 0.18),
+    0 0 40px rgba(255, 255, 255, 0.45);
+  letter-spacing: -1px;
+  line-height: 1;
+  animation: title-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+}
+
+.subtitle {
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.92);
+  margin-top: 6px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  animation: fade-up 0.5s ease 0.3s both;
+}
+
+.pick-prompt {
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 10px;
+  animation: fade-up 0.5s ease 0.45s both;
+}
+
+/* ─── Categories Grid ───────────────────────────────────────── */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+@media (min-width: 480px) {
+  .categories-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.category-btn {
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 22px 12px 18px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+  animation: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0s) both;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.category-btn:hover {
+  transform: translateY(-5px) scale(1.04);
+}
+
+.category-btn:active {
+  transform: translateY(3px) scale(0.96) !important;
+  box-shadow: none !important;
+  transition-duration: 0.05s;
+}
+
+.cat-emoji {
+  font-size: 2.6rem;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
+  transition: transform 0.2s ease;
+}
+
+.category-btn:hover .cat-emoji {
+  transform: scale(1.15) rotate(-8deg);
+}
+
+.cat-name {
+  font-size: 0.95rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.footer-note {
+  margin-top: 28px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.3px;
+  animation: fade-up 0.5s ease 0.6s both;
+}
+
+/* ─── Joke Screen ───────────────────────────────────────────── */
+.joke-screen {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.joke-card {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  border: 3px solid;
+  width: 100%;
+  overflow: hidden;
+  animation: card-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ─── Badge ─────────────────────────────────────────────────── */
+.joke-badge {
+  padding: 13px 22px;
+  font-size: 1rem;
+  font-weight: 900;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+/* ─── Body ──────────────────────────────────────────────────── */
+.joke-body {
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 28px 20px;
+}
+
+/* Loading */
+.loading-area {
+  text-align: center;
+  width: 100%;
+}
+
+.loading-face {
+  font-size: 3.8rem;
+  display: block;
+  animation: float 2s ease-in-out infinite;
+  margin-bottom: 14px;
+}
+
+.loading-text {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #555;
+  margin-bottom: 18px;
+}
+
+/* Dots */
+.dots-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.dot {
+  font-size: 1.4rem;
+  color: #ccc;
+  animation: dot-bounce 0.55s ease-in-out infinite alternate;
+  display: inline-block;
+}
+
+/* Joke content */
+.joke-content {
+  width: 100%;
+  text-align: center;
+}
+
+.joke-setup {
+  font-size: clamp(1.1rem, 3.5vw, 1.35rem);
+  font-weight: 800;
+  color: #2d3436;
+  line-height: 1.5;
+}
+
+.pause-dots {
+  margin-top: 22px;
+}
+
+/* Punchline */
+.punchline-wrapper {
+  text-align: center;
+  margin-top: 24px;
+  width: 100%;
+}
+
+.punch-emoji {
+  font-size: 2.8rem;
+  display: block;
+  margin-bottom: 6px;
+  transition: transform 0.15s ease;
+}
+
+.flash-emoji {
+  animation: emoji-pop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.joke-punchline {
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  font-weight: 900;
+  color: #2d3436;
+  line-height: 1.4;
+}
+
+.confetti-row {
+  display: block;
+  font-size: 1.6rem;
+  margin-top: 12px;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: none;
+}
+
+.confetti-show {
+  animation: confetti-burst 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s forwards;
+}
+
+/* Error */
+.error-area {
+  text-align: center;
+  width: 100%;
+}
+
+.error-emoji {
+  font-size: 3.2rem;
+  display: block;
+  margin-bottom: 12px;
+  animation: wobble 0.6s ease;
+}
+
+.error-text {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #e17055;
+  line-height: 1.5;
+}
+
+/* ─── Action Buttons ─────────────────────────────────────────── */
+.action-area {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 24px 24px;
+}
+
+.btn-another {
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 17px 20px;
+  font-size: 1.1rem;
+  font-weight: 900;
+  cursor: pointer;
+  font-family: var(--font);
+  letter-spacing: 0.3px;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+  animation: pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s both;
+}
+
+.btn-another:hover {
+  transform: translateY(-4px);
+}
+
+.btn-another:active {
+  transform: translateY(3px) scale(0.97);
+  box-shadow: none !important;
+  transition-duration: 0.05s;
+}
+
+.btn-back {
+  border: 3px solid #e0e0e0;
+  border-radius: var(--radius-btn);
+  padding: 14px 20px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  background: white;
+  color: #888;
+  font-family: var(--font);
+  transition: all 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  animation: pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s both;
+}
+
+.btn-back:hover {
+  background: #f5f5f5;
+  border-color: #bbb;
+  color: #555;
+  transform: translateY(-2px);
+}
+
+.btn-back:active {
+  transform: translateY(1px);
+  transition-duration: 0.05s;
+}
+
+/* ─── Animations ─────────────────────────────────────────────── */
+
+/* Title entrance */
+@keyframes title-pop {
+  0% {
+    transform: scale(0.4) rotate(-6deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Gentle fade + rise */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Button / element pop-in */
+@keyframes pop-in {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Card slide in */
+@keyframes card-in {
+  0% {
+    transform: scale(0.75) translateY(40px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Floating emoji */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Dot bounce */
+@keyframes dot-bounce {
+  0% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+}
+
+/* Setup text slides up */
+.slide-up {
+  animation: slide-up 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Punchline big bounce */
+.bounce-in {
+  animation: bounce-in 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.2) rotate(-12deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.12) rotate(4deg);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(0.93) rotate(-2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Emoji pop when punchline arrives */
+@keyframes emoji-pop {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(2.2) rotate(20deg);
+  }
+  55% {
+    transform: scale(0.75) rotate(-8deg);
+  }
+  80% {
+    transform: scale(1.15) rotate(4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Confetti burst */
+@keyframes confetti-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-30deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Wobble for errors */
+@keyframes wobble {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-15deg) scale(1.1); }
+  40% { transform: rotate(12deg) scale(1.15); }
+  60% { transform: rotate(-8deg) scale(1.1); }
+  80% { transform: rotate(5deg); }
+}
+
+/* ─── Responsive tweaks ─────────────────────────────────────── */
+@media (max-width: 360px) {
+  .title {
+    font-size: 2.6rem;
+  }
+  .cat-emoji {
+    font-size: 2rem;
+  }
+  .cat-name {
+    font-size: 0.82rem;
+  }
+  .joke-body {
+    padding: 22px 18px 16px;
+  }
+  .action-area {
+    padding: 4px 16px 18px;
+  }
+}
